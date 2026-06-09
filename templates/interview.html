@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Interview</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="dashboard-body">
+
+    <nav class="navbar">
+
+        <div class="logo">
+            AI Interview Simulator
+        </div>
+
+        <a href="/logout" class="logout-btn">
+            Logout
+        </a>
+
+    </nav>
+
+    <div class="result-container">
+
+        <h1>AI Interview Round</h1>
+
+        <div class="card">
+
+            <h2>Interview Questions</h2>
+
+            <ul class="question-list">
+
+                {% for question in questions %}
+
+                    {% if question.strip() != "" %}
+
+                    <li>
+                        {{ question }}
+                    </li>
+
+                    {% endif %}
+
+                {% endfor %}
+
+            </ul>
+
+        </div>
+
+        <div class="card">
+
+            <h2>Answer the Question</h2>
+
+            <form action="/submit_answer"
+                  method="POST">
+
+                <label>
+                    Select Question
+                </label>
+
+                <br><br>
+
+                <select name="question"
+                        id="questionSelect"
+                        required>
+
+                    {% for question in questions %}
+
+                        {% if question.strip() != "" %}
+
+                        <option value="{{ question }}">
+                            {{ question }}
+                        </option>
+
+                        {% endif %}
+
+                    {% endfor %}
+
+                </select>
+
+                <br><br>
+
+                <button
+                    type="button"
+                    onclick="speakQuestion()">
+
+                    🔊 Read Question
+
+                </button>
+
+                <br><br>
+
+                <label>
+                    Your Answer
+                </label>
+
+                <br><br>
+
+                <textarea
+                    id="answer"
+                    name="answer"
+                    rows="8"
+                    placeholder="Type your answer here..."
+                    required></textarea>
+
+                <br><br>
+
+                <button
+                    type="button"
+                    onclick="startVoice()">
+
+                    🎤 Voice Input
+
+                </button>
+
+                <button
+                    type="submit">
+
+                    Evaluate Answer
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        function speakQuestion() {
+
+            const question =
+                document.getElementById(
+                    "questionSelect"
+                ).value;
+
+            const speech =
+                new SpeechSynthesisUtterance(
+                    question
+                );
+
+            speech.rate = 1;
+            speech.pitch = 1;
+
+            window.speechSynthesis.speak(
+                speech
+            );
+        }
+
+        function startVoice() {
+
+            if (
+                !('webkitSpeechRecognition'
+                in window)
+            ) {
+
+                alert(
+                    "Voice recognition is not supported in this browser."
+                );
+
+                return;
+            }
+
+            const recognition =
+                new webkitSpeechRecognition();
+
+            recognition.lang = "en-US";
+
+            recognition.start();
+
+            recognition.onresult =
+                function(event) {
+
+                document.getElementById(
+                    "answer"
+                ).value =
+                event.results[0][0].transcript;
+
+            };
+        }
+
+        window.onload = function() {
+
+            const firstQuestion =
+                document.getElementById(
+                    "questionSelect"
+                );
+
+            if(firstQuestion){
+
+                const speech =
+                    new SpeechSynthesisUtterance(
+                        firstQuestion.value
+                    );
+
+                speech.rate = 1;
+                speech.pitch = 1;
+
+                window.speechSynthesis.speak(
+                    speech
+                );
+            }
+        };
+
+    </script>
+
+</body>
+</html>

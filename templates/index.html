@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Upload Resume</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+<body class="dashboard-body">
+
+    <nav class="navbar">
+
+        <div class="logo">
+            AI Resume Analyzer
+        </div>
+
+        <a href="/logout" class="logout-btn">
+            Logout
+        </a>
+
+    </nav>
+
+    <div class="upload-container">
+
+        <div class="upload-card">
+
+            <h1>Upload Your Resume</h1>
+
+            <p>
+                Upload a PDF Resume to get:
+            </p>
+
+            <ul class="features">
+
+                <li>ATS Score Analysis</li>
+
+                <li>Skills Detection</li>
+
+                <li>Project Extraction</li>
+
+                <li>Education Extraction</li>
+
+                <li>AI Resume Suggestions</li>
+
+                <li>AI Interview Questions</li>
+
+                <li>AI Performance Evaluation</li>
+
+            </ul>
+
+            <form action="/analyze"
+                  method="POST"
+                  enctype="multipart/form-data">
+
+                <input
+                    type="file"
+                    name="resume"
+                    accept=".pdf"
+                    required
+                >
+
+                <button type="submit">
+                    Analyze Resume
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

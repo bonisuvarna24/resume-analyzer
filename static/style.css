@@ -1,0 +1,482 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+}
+
+/* =========================
+   LOGIN PAGE
+========================= */
+
+.login-body{
+    background:linear-gradient(
+        135deg,
+        #4f46e5,
+        #06b6d4,
+        #8b5cf6
+    );
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+.login-card{
+    width:430px;
+
+    background:rgba(255,255,255,.12);
+
+    backdrop-filter:blur(18px);
+
+    border:1px solid rgba(255,255,255,.2);
+
+    border-radius:25px;
+
+    padding:35px;
+
+    color:white;
+
+    box-shadow:0 20px 40px rgba(0,0,0,.25);
+}
+
+.login-card h1{
+    text-align:center;
+    margin-bottom:10px;
+}
+
+.login-card h3{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.login-card input{
+    width:100%;
+    padding:14px;
+    margin:10px 0;
+    border:none;
+    border-radius:12px;
+}
+
+.login-card button{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    font-size:16px;
+    color:white;
+
+    background:linear-gradient(
+        90deg,
+        #06b6d4,
+        #8b5cf6
+    );
+}
+
+.demo-box{
+    margin-top:20px;
+    background:rgba(255,255,255,.15);
+    padding:15px;
+    border-radius:12px;
+}
+
+/* =========================
+   DASHBOARD
+========================= */
+
+.dashboard-body{
+    background:linear-gradient(
+        135deg,
+        #0f172a,
+        #1e293b,
+        #312e81
+    );
+    min-height:100vh;
+}
+
+.navbar{
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(15px);
+
+    border-bottom:1px solid rgba(255,255,255,.1);
+
+    padding:20px 40px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+}
+
+.logo{
+    color:white;
+    font-size:28px;
+    font-weight:bold;
+}
+
+.logout-btn{
+    text-decoration:none;
+
+    background:#ef4444;
+
+    color:white;
+
+    padding:10px 16px;
+
+    border-radius:10px;
+}
+
+/* =========================
+   UPLOAD SECTION
+========================= */
+
+.upload-container{
+    display:flex;
+    justify-content:center;
+    margin-top:50px;
+}
+
+.upload-card{
+
+    width:760px;
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(18px);
+
+    border:1px solid rgba(255,255,255,.1);
+
+    color:white;
+
+    padding:40px;
+
+    border-radius:25px;
+
+    box-shadow:0 15px 40px rgba(0,0,0,.25);
+}
+
+.upload-card h1{
+    margin-bottom:15px;
+}
+
+.upload-card input[type=file]{
+    margin-top:20px;
+    margin-bottom:20px;
+    color:white;
+}
+
+.upload-card button{
+
+    background:linear-gradient(
+        90deg,
+        #06b6d4,
+        #8b5cf6
+    );
+
+    color:white;
+
+    border:none;
+
+    padding:14px 24px;
+
+    border-radius:12px;
+
+    cursor:pointer;
+}
+
+.features{
+    margin:20px;
+}
+
+.features li{
+    margin-bottom:10px;
+}
+
+/* =========================
+   RESULT CONTAINER
+========================= */
+
+.result-container{
+    width:92%;
+    max-width:1200px;
+    margin:35px auto;
+
+    animation:fadeIn .8s ease;
+}
+
+@keyframes fadeIn{
+
+    from{
+        opacity:0;
+        transform:translateY(25px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* =========================
+   CARDS
+========================= */
+
+.card{
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(18px);
+
+    border:1px solid rgba(255,255,255,.1);
+
+    color:white;
+
+    padding:25px;
+
+    border-radius:20px;
+
+    margin-bottom:25px;
+
+    transition:.3s;
+}
+
+.card:hover{
+
+    transform:translateY(-6px);
+
+    box-shadow:0 20px 40px rgba(0,0,0,.25);
+}
+
+.card h2{
+
+    color:#38bdf8;
+
+    margin-bottom:15px;
+}
+
+/* =========================
+   ATS BAR
+========================= */
+
+.progress-bar{
+
+    width:100%;
+
+    background:#334155;
+
+    border-radius:25px;
+
+    overflow:hidden;
+}
+
+.progress-fill{
+
+    background:linear-gradient(
+        90deg,
+        #22c55e,
+        #06b6d4,
+        #8b5cf6
+    );
+
+    color:white;
+
+    text-align:center;
+
+    padding:12px;
+
+    font-weight:bold;
+}
+
+/* =========================
+   TAGS
+========================= */
+
+.tag-container{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+}
+
+.tag{
+
+    background:linear-gradient(
+        90deg,
+        #06b6d4,
+        #8b5cf6
+    );
+
+    color:white;
+
+    padding:10px 16px;
+
+    border-radius:30px;
+
+    font-weight:600;
+}
+
+/* =========================
+   AI OUTPUT
+========================= */
+
+.suggestion-box{
+
+    background:rgba(255,255,255,.05);
+
+    border-left:6px solid #06b6d4;
+
+    padding:25px;
+
+    border-radius:15px;
+}
+
+.ai-output{
+
+    line-height:2;
+
+    font-size:16px;
+
+    color:#f8fafc;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.interview-btn{
+
+    display:inline-block;
+
+    text-decoration:none;
+
+    background:linear-gradient(
+        90deg,
+        #06b6d4,
+        #8b5cf6
+    );
+
+    color:white;
+
+    padding:14px 28px;
+
+    border-radius:12px;
+
+    font-size:18px;
+
+    font-weight:600;
+
+    margin:10px;
+
+    transition:.3s;
+}
+
+.interview-btn:hover{
+
+    transform:scale(1.05);
+}
+
+button{
+
+    background:linear-gradient(
+        90deg,
+        #06b6d4,
+        #8b5cf6
+    );
+
+    color:white;
+
+    border:none;
+
+    padding:12px 20px;
+
+    border-radius:12px;
+
+    cursor:pointer;
+}
+
+/* =========================
+   FORMS
+========================= */
+
+select,
+textarea{
+
+    width:100%;
+
+    padding:14px;
+
+    border:none;
+
+    border-radius:12px;
+
+    margin-top:10px;
+}
+
+textarea{
+    resize:none;
+}
+
+/* =========================
+   QUESTION LIST
+========================= */
+
+.question-list{
+    padding-left:25px;
+}
+
+.question-list li{
+    margin-bottom:15px;
+    line-height:1.8;
+}
+
+/* =========================
+   REPORT
+========================= */
+
+.report-text{
+    line-height:1.9;
+}
+
+.score-card{
+
+    background:linear-gradient(
+        135deg,
+        #06b6d4,
+        #8b5cf6
+    );
+
+    color:white;
+}
+
+.center{
+    text-align:center;
+}
+
+.error{
+    color:#fca5a5;
+    text-align:center;
+    margin-bottom:10px;
+}
+
+/* =========================
+   SCROLLBAR
+========================= */
+
+::-webkit-scrollbar{
+    width:10px;
+}
+
+::-webkit-scrollbar-track{
+    background:#111827;
+}
+
+::-webkit-scrollbar-thumb{
+    background:#8b5cf6;
+    border-radius:10px;
+}

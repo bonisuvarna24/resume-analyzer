@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Final Interview Report</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="dashboard-body">
+
+<nav class="navbar">
+
+    <div class="logo">
+        Final Interview Report
+    </div>
+
+    <a href="/logout"
+       class="logout-btn">
+       Logout
+    </a>
+
+</nav>
+
+<div class="result-container">
+
+    <div class="card score-card">
+
+        <h2>Overall Performance</h2>
+
+        <h3>
+            Average Score:
+            {{ average }}/10
+        </h3>
+
+        <h3>
+            Grade:
+            {{ grade }}
+        </h3>
+
+        <h3>
+            Questions Answered:
+            {{ total_questions }}
+        </h3>
+
+    </div>
+
+    <div class="center">
+
+        <a href="/download_report"
+           class="interview-btn">
+
+            Download PDF Report
+
+        </a>
+
+    </div>
+
+    <br>
+
+    <div class="center">
+
+        <a href="/home"
+           class="interview-btn">
+
+            Analyze Another Resume
+
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Interview Report</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+<body class="dashboard-body">
+
+    <nav class="navbar">
+
+        <div class="logo">
+            AI Interview Report
+        </div>
+
+        <a href="/logout" class="logout-btn">
+            Logout
+        </a>
+
+    </nav>
+
+    <div class="result-container">
+
+        <h1>Interview Performance Report</h1>
+
+        <div class="card">
+
+            <h2>Interview Question</h2>
+
+            <p class="report-text">
+                {{ question }}
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <h2>Your Answer</h2>
+
+            <p class="report-text">
+                {{ answer }}
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <h2>AI Evaluation</h2>
+
+            <div class="suggestion-box">
+
+                <div class="ai-output">
+
+                  {{ feedback | replace('\n','<br>') | safe }}
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="center">
+
+            <a href="/start_interview"
+               class="interview-btn">
+                Try Another Question
+            </a>
+
+        </div>
+        <br><br>
+
+<div class="center">
+
+    <a href="/final_report"
+       class="interview-btn">
+
+       View Overall Report
+
+    </a>
+
+</div>
+
+        <br>
+
+        <div class="center">
+
+            <a href="/home"
+               class="interview-btn">
+                Upload Another Resume
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
